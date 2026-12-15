@@ -162,7 +162,7 @@ export const ProductCard = ({ product, flashSale }: ProductCardProps) => {
           className={`absolute top-2.5 right-2.5 md:top-4 md:right-4 z-10 p-2 backdrop-blur-sm rounded-full shadow-sm transition-all duration-300 md:opacity-0 group-hover:opacity-100 ${
             isFavorited 
               ? 'bg-rose-50 text-rose-500 opacity-100' 
-              : 'bg-white/90 text-text hover:bg-primary hover:text-white'
+              : 'bg-white/90 text-slate-900 hover:bg-primary hover:text-white'
           }`}
           aria-label="Toggle wishlist"
         >
