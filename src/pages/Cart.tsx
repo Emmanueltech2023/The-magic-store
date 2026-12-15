@@ -146,14 +146,10 @@ export const Cart = () => {
       const phone = "2349052145715"; 
       const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
       
-      window.open(whatsappUrl, '_blank');
-      
       purgeCheckoutCache(); // Wipes persistence only on success
-      navigate('/shop');
-      setTimeout(() => {
-        clearCart();
-        setIsProcessing(false);
-      }, 300);
+      clearCart();
+      setIsProcessing(false);
+      window.location.href = whatsappUrl;
 
     } catch (err) {
       console.error("Error creating order configuration payload:", err);

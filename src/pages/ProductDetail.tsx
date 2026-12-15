@@ -14,7 +14,7 @@ const cn = (...args: any[]) => {
     .join(' ');
 };
 
-import { ShoppingCart, Heart, Sparkle, ArrowLeft, Check, MessageCircle, X, HelpCircle } from 'lucide-react';
+import { ShoppingCart, Heart, Sparkle, ArrowLeft, Check, MessageCircle, X, HelpCircle, Share2 } from 'lucide-react';
 import { useCartStore } from '../lib/cartStore';
 import { Skeleton } from '../components/Skeleton';
 import { formatPrice, handleWhatsAppOrder } from '../lib/utils'; 
@@ -427,6 +427,27 @@ export const ProductDetail = () => {
                     aria-label="Toggle wishlist"
                   >
                     <Heart className={cn("w-6 h-6", isFavorited && "fill-current")} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const url = window.location.href;
+                      if (navigator.share) {
+                        try {
+                          await navigator.share({ title: product.name, url });
+                          return;
+                        } catch {
+                          // fallback to clipboard
+                        }
+                      }
+                      await navigator.clipboard.writeText(url);
+                      alert('Product link copied! You can paste it on WhatsApp Status.');
+                    }}
+                    className="h-16 w-16 border rounded-full flex items-center justify-center transition-all duration-300 bg-white border-slate-200 text-slate-900 hover:bg-slate-50 shadow-sm"
+                    aria-label="Share product link"
+                    title="Share / Copy Link"
+                  >
+                    <Share2 className="w-5 h-5" />
                   </button>
                 </div>
               )}

@@ -221,24 +221,45 @@ export const ProductCard = ({ product, flashSale }: ProductCardProps) => {
             </div>
 
             {/* Dynamic Action Button Desk */}
-            <button 
-              onClick={handleAddToCart}
-              disabled={isSoldOut}
-              className={`p-2.5 md:p-3 rounded-xl md:rounded-2xl transition-all shrink-0 active:scale-95 ${
-                isSoldOut 
-                  ? 'bg-secondary/10 text-slate-300 cursor-not-allowed' 
-                  : isNegotiable
-                    ? 'bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white'
-                    : 'bg-secondary/20 text-primary hover:bg-primary hover:text-white'
-              }`}
-              aria-label={isNegotiable ? "Inquire layout pricing options" : "Add to cart"}
-            >
-              {isNegotiable ? (
-                <MessageCircle className="w-4 h-4 md:w-5 md:h-5 fill-current" />
-              ) : (
-                <ShoppingCart className="w-4 h-4 md:w-5 md:h-5" />
+            <div className="flex items-center gap-1.5 shrink-0">
+              {!isSoldOut && !isNegotiable && (
+                <a
+                  href={`https://wa.me/2349052145715?text=${encodeURIComponent(
+                    `Hello! I'd like to order *${product.name}* (${formatPrice(currentDisplayPrice)}).\nLink: ${window.location.origin}/product/${product.id}${product.image ? `\nImage: ${product.image}` : ''}`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="p-2.5 md:p-3 rounded-xl md:rounded-2xl transition-all shrink-0 active:scale-95 bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white"
+                  aria-label="Order on WhatsApp"
+                  title="Order on WhatsApp"
+                >
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 md:w-5 md:h-5 fill-current" aria-hidden="true">
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.422-.469.563-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
+                  </svg>
+                </a>
               )}
-            </button>
+              <button 
+                onClick={handleAddToCart}
+                disabled={isSoldOut}
+                className={`p-2.5 md:p-3 rounded-xl md:rounded-2xl transition-all shrink-0 active:scale-95 ${
+                  isSoldOut 
+                    ? 'bg-secondary/10 text-slate-300 cursor-not-allowed' 
+                    : isNegotiable
+                      ? 'bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white'
+                      : 'bg-secondary/20 text-primary hover:bg-primary hover:text-white'
+                }`}
+                aria-label={isNegotiable ? "Inquire layout pricing options" : "Add to cart"}
+              >
+                {isNegotiable ? (
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 md:w-5 md:h-5 fill-current" aria-hidden="true">
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.422-.469.563-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
+                  </svg>
+                ) : (
+                  <ShoppingCart className="w-4 h-4 md:w-5 md:h-5" />
+                )}
+              </button>
+            </div>
           </div>
 
           {/* Real-time stock burn slider tracker markup */}

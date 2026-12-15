@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams, useOutletContext } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 
-const PRODUCTS_PER_PAGE = 8;
+const PRODUCTS_PER_PAGE = 30;
 
 // High-performance cryptographic array shuffler
 const shuffleArray = (array: any[]) => {
@@ -55,13 +55,40 @@ export const Shop = () => {
   const categoryFromUrl = searchParams.get('category');
   const { flashSale } = useOutletContext<{ flashSale: any }>();
 
-  const [rawProducts, setRawProducts] = useState<any[]>([]);
-  const [gridAds, setGridAds] = useState<any[]>([]); 
-  const [isLoading, setIsLoading] = useState(true);
+  const [rawProducts, setRawProducts] = useState<any[]>(() => {
+    try {
+      const cached = sessionStorage.getItem('shop_products_cache');
+      return cached ? JSON.parse(cached) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [gridAds, setGridAds] = useState<any[]>(() => {
+    try {
+      const cached = sessionStorage.getItem('shop_ads_cache');
+      return cached ? JSON.parse(cached) : [];
+    } catch {
+      return [];
+    }
+  }); 
+  const [isLoading, setIsLoading] = useState(() => {
+    try {
+      return !sessionStorage.getItem('shop_products_cache');
+    } catch {
+      return true;
+    }
+  });
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [showFilters, setShowFilters] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(PRODUCTS_PER_PAGE);
+  const [visibleCount, setVisibleCount] = useState<number>(() => {
+    try {
+      const saved = sessionStorage.getItem('shop_visible_count');
+      return saved ? Math.max(PRODUCTS_PER_PAGE, parseInt(saved, 10)) : PRODUCTS_PER_PAGE;
+    } catch {
+      return PRODUCTS_PER_PAGE;
+    }
+  });
 
   const categories = [
     'All', 'Plushies', 'Cups & Bottles', 'Accessories', 'Cookies', 
@@ -71,6 +98,10 @@ export const Shop = () => {
 
   // --- 1. Data Fetch Engine ---
   useEffect(() => {
+    if (rawProducts.length > 0) {
+      setIsLoading(false);
+      return;
+    }
     const fetchData = async () => {
       setIsLoading(true);
       try {
@@ -97,11 +128,19 @@ export const Shop = () => {
           const premiumPool = mappedProducts.filter(p => topCategories.includes(p.category?.toLowerCase()));
           const foodAndOthersPool = mappedProducts.filter(p => !topCategories.includes(p.category?.toLowerCase()));
           
-          setRawProducts([...shuffleArray(premiumPool), ...shuffleArray(foodAndOthersPool)]);
+          const ordered = [...shuffleArray(premiumPool), ...shuffleArray(foodAndOthersPool)];
+          setRawProducts(ordered);
+          try {
+            sessionStorage.setItem('shop_products_cache', JSON.stringify(ordered));
+          } catch {}
         }
 
         if (aData) {
-          setGridAds(shuffleArray(aData)); 
+          const shuffledAds = shuffleArray(aData);
+          setGridAds(shuffledAds);
+          try {
+            sessionStorage.setItem('shop_ads_cache', JSON.stringify(shuffledAds));
+          } catch {}
         }
       } catch (error) {
         console.error("Error running catalog fetch sync:", error);
@@ -121,10 +160,29 @@ export const Shop = () => {
     }
   }, [categoryFromUrl]);
 
-  // Reset pagination depth whenever filters or keywords transform
+  // Persist visibleCount & scroll position across navigation
   useEffect(() => {
-    setVisibleCount(PRODUCTS_PER_PAGE);
-  }, [activeCategory, searchTerm]);
+    try {
+      sessionStorage.setItem('shop_visible_count', String(visibleCount));
+    } catch {}
+  }, [visibleCount]);
+
+  useEffect(() => {
+    const savedScroll = sessionStorage.getItem('shop_scroll_y');
+    if (savedScroll && rawProducts.length > 0) {
+      const y = parseInt(savedScroll, 10);
+      if (!Number.isNaN(y)) {
+        requestAnimationFrame(() => window.scrollTo(0, y));
+      }
+    }
+    const handleScroll = () => {
+      try {
+        sessionStorage.setItem('shop_scroll_y', String(window.scrollY));
+      } catch {}
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [rawProducts.length]);
 
   const handleCategoryChange = (category: string) => {
     setActiveCategory(category);
@@ -138,10 +196,12 @@ export const Shop = () => {
 
   // --- 3. Dynamic Search Filter Core ---
   const processedProducts = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase();
     return rawProducts.filter(p => {
-      const matchesSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesCategory = activeCategory === 'All' || p.category?.toLowerCase() === activeCategory.toLowerCase();
-      return matchesSearch && matchesCategory;
+      if (query) {
+        return p.name.toLowerCase().includes(query);
+      }
+      return activeCategory === 'All' || p.category?.toLowerCase() === activeCategory.toLowerCase();
     });
   }, [rawProducts, searchTerm, activeCategory]);
 
@@ -159,7 +219,7 @@ export const Shop = () => {
         </div>
 
         {/* Filter Toolbar Input Desk */}
-        <div className="flex flex-col md:flex-row gap-4 mb-6 items-center">
+        <div className="sticky top-20 z-30 bg-background/95 backdrop-blur-md py-3 -mx-4 px-4 rounded-3xl flex flex-col md:flex-row gap-4 mb-6 items-center">
           <div className="relative flex-grow w-full">
             <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-text-muted w-5 h-5" />
             <input 
