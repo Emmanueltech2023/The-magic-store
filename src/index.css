@@ -50,7 +50,8 @@ html.dark .glass {
   border-color: rgba(167, 139, 250, 0.18);
 }
 
-html.dark .bg-white {
+html.dark .bg-white,
+html.dark [class*="bg-white/"] {
   background-color: #171123 !important;
   color: #F8FAFC;
 }
