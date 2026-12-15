@@ -56,8 +56,18 @@ html.dark [class*="bg-white/"] {
   color: #F8FAFC;
 }
 
+html.dark .bg-slate-50,
+html.dark .bg-slate-100,
+html.dark [class*="bg-slate-100/"],
+html.dark .bg-purple-50,
+html.dark .bg-purple-100 {
+  background-color: #221936 !important;
+  color: #F8FAFC;
+}
+
 html.dark .text-slate-900,
-html.dark .text-slate-800 {
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
   color: #F8FAFC !important;
 }
 
