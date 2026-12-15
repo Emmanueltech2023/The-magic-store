@@ -218,28 +218,48 @@ export const Shop = () => {
           <h1 className="text-4xl md:text-6xl font-display font-bold">Shop All Magic</h1>
         </div>
 
-        {/* Filter Toolbar Input Desk */}
-        <div className="sticky top-20 z-30 bg-background/95 backdrop-blur-md py-3 -mx-4 px-4 rounded-3xl flex flex-col md:flex-row gap-4 mb-6 items-center">
-          <div className="relative flex-grow w-full">
-            <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-text-muted w-5 h-5" />
-            <input 
-              type="text" 
-              placeholder="Search for magic..." 
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-14 pr-6 py-4 rounded-full bg-white border border-secondary/20 soft-shadow focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm font-medium"
-            />
+        {/* Sticky Search, Filters & Categories */}
+        <div className="sticky top-16 md:top-20 z-30 bg-background/95 backdrop-blur-md py-3 -mx-4 px-4 rounded-3xl mb-6">
+          <div className="flex flex-row gap-2 md:gap-4 mb-3 items-center">
+            <div className="relative flex-grow min-w-0">
+              <Search className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 text-text-muted w-4 h-4 md:w-5 md:h-5" />
+              <input 
+                type="text" 
+                placeholder="Search for magic..." 
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-11 md:pl-14 pr-4 md:pr-6 py-3 md:py-4 rounded-full bg-white border border-secondary/20 soft-shadow focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all text-sm font-medium"
+              />
+            </div>
+            <button 
+              type="button"
+              onClick={() => setShowFilters(!showFilters)}
+              className={`flex items-center gap-1.5 md:gap-2 px-4 md:px-8 py-3 md:py-4 border rounded-full soft-shadow transition-all font-bold text-xs md:text-sm shrink-0 justify-center ${
+                showFilters ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-secondary/20 text-slate-800 hover:bg-secondary/5'
+              }`}
+            >
+              <SlidersHorizontal className="w-4 h-4" />
+              <span>Filters</span>
+            </button>
           </div>
-          <button 
-            type="button"
-            onClick={() => setShowFilters(!showFilters)}
-            className={`flex items-center gap-2 px-8 py-4 border rounded-full soft-shadow transition-all font-bold text-sm w-full md:w-auto justify-center ${
-              showFilters ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-secondary/20 text-slate-800 hover:bg-secondary/5'
-            }`}
-          >
-            <SlidersHorizontal className="w-4 h-4" />
-            <span>Filters</span>
-          </button>
+
+          {/* Category Horizontal Filter Pill Tray */}
+          <div className="flex overflow-x-auto pb-1 no-scrollbar gap-2 md:gap-3 snap-x">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => handleCategoryChange(cat)}
+                className={`px-5 md:px-8 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-bold whitespace-nowrap transition-all snap-items-center ${
+                  activeCategory.toLowerCase() === cat.toLowerCase()
+                    ? 'bg-primary text-white shadow-lg shadow-primary/20' 
+                    : 'bg-white border border-secondary/20 text-text-muted hover:bg-secondary/5'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Expandable Advanced Filter Option Panel */}
@@ -260,24 +280,6 @@ export const Shop = () => {
             </motion.div>
           )}
         </AnimatePresence>
-
-        {/* Category Horizontal Filter Pill Tray */}
-        <div className="flex overflow-x-auto pb-4 mb-8 no-scrollbar gap-3 snap-x">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => handleCategoryChange(cat)}
-              className={`px-8 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all snap-items-center ${
-                activeCategory.toLowerCase() === cat.toLowerCase()
-                  ? 'bg-primary text-white shadow-lg shadow-primary/20 scale-105' 
-                  : 'bg-white border border-secondary/20 text-text-muted hover:bg-secondary/5'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
 
         {/* Products Adaptive Display Matrix Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 items-stretch">
