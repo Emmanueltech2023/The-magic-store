@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ShoppingCart, Menu, X, ChevronDown, Sparkles, Heart, Sun, Moon } from 'lucide-react'; // Added Heart icon import
 import { useCartStore } from '../lib/cartStore';
