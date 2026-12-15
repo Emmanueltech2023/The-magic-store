@@ -35,6 +35,46 @@
   @apply bg-white/70 backdrop-blur-md border border-white/20;
 }
 
+html.dark {
+  --color-primary: #A78BFA;
+  --color-secondary: #7E22CE;
+  --color-accent: #8B5CF6;
+  --color-background: #0D0914;
+  --color-text: #F8FAFC;
+  --color-text-muted: #CBD5E1;
+  color-scheme: dark;
+}
+
+html.dark .glass {
+  background-color: rgba(23, 17, 35, 0.8);
+  border-color: rgba(167, 139, 250, 0.18);
+}
+
+html.dark .bg-white {
+  background-color: #171123 !important;
+  color: #F8FAFC;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #F8FAFC !important;
+}
+
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #CBD5E1 !important;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200 {
+  border-color: rgba(167, 139, 250, 0.18) !important;
+}
+
+html.dark .soft-shadow {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
 .pill {
   @apply rounded-full;
 }

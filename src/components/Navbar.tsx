@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingCart, Menu, X, ChevronDown, Sparkles, Heart } from 'lucide-react'; // Added Heart icon import
+import { ShoppingCart, Menu, X, ChevronDown, Sparkles, Heart, Sun, Moon } from 'lucide-react'; // Added Heart icon import
 import { useCartStore } from '../lib/cartStore';
 import { useWishlistStore } from '../lib/wishlistStore'; // Imported your new wishlist storage link
 import { motion, AnimatePresence } from 'motion/react';
@@ -8,6 +8,20 @@ import logo from '../assets/logo.png';
 
 export const Navbar = ({ isBannerActive = false }: { isBannerActive?: boolean }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      return localStorage.getItem('theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch {}
+  }, [isDark]);
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const cartItems = useCartStore((state) => state.items);
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
@@ -102,6 +116,17 @@ export const Navbar = ({ isBannerActive = false }: { isBannerActive?: boolean })
               Reviews
             </Link>
 
+            {/* DESKTOP THEME TOGGLE */}
+            <button
+              type="button"
+              onClick={() => setIsDark(prev => !prev)}
+              className="relative p-2 transition-all hover:scale-110 text-text-muted hover:text-primary"
+              aria-label="Toggle dark mode"
+              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </button>
+
             {/* DESKTOP WISHLIST ROUTE SHORTCUT BADGE */}
             <Link to="/favorites" className={`relative p-2 transition-all hover:scale-110 ${location.pathname === '/favorites' ? 'text-rose-500' : 'text-text-muted hover:text-rose-500'}`}>
               <Heart className={`w-6 h-6 ${wishlistCount > 0 ? 'fill-current' : ''}`} />
@@ -124,6 +149,14 @@ export const Navbar = ({ isBannerActive = false }: { isBannerActive?: boolean })
 
           {/* Mobile Actions Header Row */}
           <div className="flex items-center space-x-1 md:hidden z-[101]">
+            <button
+              type="button"
+              onClick={() => setIsDark(prev => !prev)}
+              className="relative p-2 text-text-muted hover:text-primary"
+              aria-label="Toggle dark mode"
+            >
+              {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </button>
             {/* MOBILE WISHLIST SHORTCUT ICON */}
             <Link to="/favorites" className={`relative p-2 ${location.pathname === '/favorites' ? 'text-rose-500' : 'text-text-muted'}`} onClick={() => setIsOpen(false)}>
               <Heart className={`w-6 h-6 ${wishlistCount > 0 ? 'fill-current' : ''}`} />

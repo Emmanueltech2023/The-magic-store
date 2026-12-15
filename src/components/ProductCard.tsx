@@ -225,7 +225,7 @@ export const ProductCard = ({ product, flashSale }: ProductCardProps) => {
               {!isSoldOut && !isNegotiable && (
                 <a
                   href={`https://wa.me/2349052145715?text=${encodeURIComponent(
-                    `Hello! I'd like to order *${product.name}* (${formatPrice(currentDisplayPrice)}).\nLink: ${window.location.origin}/product/${product.id}${product.image ? `\nImage: ${product.image}` : ''}`
+                    `Hello! I'd like to order *${product.name}* (${formatPrice(currentDisplayPrice)}).\n${window.location.origin}/product/${product.id}`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
