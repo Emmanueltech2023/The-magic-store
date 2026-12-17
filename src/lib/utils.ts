@@ -29,36 +29,20 @@ export function getWhatsAppCartLink(items: { name: string; price: number; quanti
 
 // --- New Tracking Handlers ---
 
+let isRedirectingToWhatsApp = false;
+
 export async function handleWhatsAppOrder(productName: string, price: number) {
-  console.log("Attempting to track order for:", productName);
+  if (isRedirectingToWhatsApp) return;
+  isRedirectingToWhatsApp = true;
+  setTimeout(() => { isRedirectingToWhatsApp = false; }, 2000);
 
-  const { data, error } = await supabase.from('orders').insert([{
-    product_name: productName,
-    amount: price,
-    status: 'pending'
-  }]);
-
-  if (error) {
-    // If this logs, it will tell us EXACTLY why it failed (e.g., "Policy violation")
-    console.error("Supabase Insert Error:", error.message);
-  } else {
-    console.log("Order logged successfully!");
-  }
-
-  // Redirect to WhatsApp
-  window.open(getWhatsAppLink(productName, price), '_blank');
+  window.location.href = getWhatsAppLink(productName, price);
 }
 
 export async function handleWhatsAppCartCheckout(items: { name: string; price: number; quantity: number }[], total: number) {
-  try {
-    const itemNames = items.map(i => `${i.quantity}x ${i.name}`).join(", ");
-    await supabase.from('orders').insert([{
-      product_name: `Cart: ${itemNames}`,
-      amount: total,
-      status: 'pending'
-    }]);
-  } catch (err) {
-    console.error("Tracking failed:", err);
-  }
-  window.open(getWhatsAppCartLink(items, total), '_blank');
+  if (isRedirectingToWhatsApp) return;
+  isRedirectingToWhatsApp = true;
+  setTimeout(() => { isRedirectingToWhatsApp = false; }, 2000);
+
+  window.location.href = getWhatsAppCartLink(items, total);
 }

@@ -17,6 +17,7 @@ const cn = (...args: any[]) => {
 import { ShoppingCart, Heart, Sparkle, ArrowLeft, Check, MessageCircle, X, HelpCircle, Share2 } from 'lucide-react';
 import { useCartStore } from '../lib/cartStore';
 import { Skeleton } from '../components/Skeleton';
+import { ProductCard } from '../components/ProductCard';
 import { formatPrice, handleWhatsAppOrder } from '../lib/utils'; 
 import { supabase } from '../lib/supabase';
 import { useWishlistStore } from '../lib/wishlistStore';
@@ -37,6 +38,7 @@ export const ProductDetail = () => {
   
   const [selectedVariant, setSelectedVariant] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
 
   const addItem = useCartStore((state) => state.addItem);
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
@@ -72,6 +74,24 @@ export const ProductDetail = () => {
             { label: 'Order Type', value: dynamicIsNegotiable ? 'Custom / Bespoke' : 'Standard Delivery' },
           ]
         });
+
+        const { data: related } = await supabase
+          .from('products')
+          .select('*')
+          .eq('category', data.category)
+          .neq('id', data.id)
+          .limit(4);
+
+        if (related) {
+          setRelatedProducts(
+            related.map((p: any) => ({
+              ...p,
+              image: p.images?.[0] || 'https://placehold.co/600x600?text=Magic+Item',
+              stock: p.is_available ? (p.stock_count ?? 10) : 0,
+              originalPrice: p.original_price
+            }))
+          );
+        }
       }
       setIsLoading(false);
     };
@@ -577,6 +597,17 @@ export const ProductDetail = () => {
           </div>
         )}
       </AnimatePresence>
+
+      {relatedProducts.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 pt-12 border-t border-slate-100">
+          <h2 className="text-2xl md:text-3xl font-display font-bold mb-8">You May Also Like</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+            {relatedProducts.map((item) => (
+              <ProductCard key={item.id} product={item} flashSale={flashSale} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 };
