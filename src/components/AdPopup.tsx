@@ -71,8 +71,8 @@ export const AdPopup = () => {
               
               {adConfig.ad_type === 'internal' ? (
                 <div className="flex flex-col">
-                  <div className="h-32 w-full bg-secondary overflow-hidden">
-                    <img src={adConfig.ad_image} alt="Ad Promotion" className="w-full h-full object-cover" />
+                  <div className="w-full max-h-56 bg-slate-950/5 overflow-hidden flex items-center justify-center">
+                    <img src={adConfig.ad_image} alt="Ad Promotion" className="w-full h-auto max-h-56 object-contain" />
                   </div>
                   <div className="p-4">
                     {adConfig.ad_tag && (
@@ -104,8 +104,8 @@ export const AdPopup = () => {
           >
             <div className="bg-white rounded-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.1)] p-4">
               <div className="flex gap-4 mb-4">
-                <div className="w-20 h-20 flex-shrink-0 rounded-2xl overflow-hidden bg-secondary">
-                  <img src={adConfig.ad_image} alt="Ad Promotion Mobile" className="w-full h-full object-cover" />
+                <div className="w-20 h-20 flex-shrink-0 rounded-2xl overflow-hidden bg-slate-950/5 flex items-center justify-center">
+                  <img src={adConfig.ad_image} alt="Ad Promotion Mobile" className="w-full h-full object-contain" />
                 </div>
                 <div className="flex-1 pr-8 relative">
                   {adConfig.ad_tag && (
