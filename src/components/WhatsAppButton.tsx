@@ -1,9 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export const WhatsAppButton = () => {
+  const { pathname } = useLocation();
+  const isProductPage = pathname.startsWith('/product/');
   const [isBusinessHours, setIsBusinessHours] = useState(false);
 
   useEffect(() => {
@@ -31,7 +34,7 @@ export const WhatsAppButton = () => {
   const link = `https://wa.me/${whatsappNumber}?text=${message}`;
 
   return (
-    <div className="fixed bottom-2 right-6 z-[9999] flex flex-col items-end">
+    <div className={`fixed bottom-2 right-6 z-[9999] flex-col items-end ${isProductPage ? 'hidden lg:flex' : 'flex'}`}>
       <motion.a
         href={link}
         target="_blank"

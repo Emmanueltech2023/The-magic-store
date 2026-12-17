@@ -219,7 +219,7 @@ export const Shop = () => {
         </div>
 
         {/* Sticky Search, Filters & Categories */}
-        <div className="sticky top-16 md:top-20 z-30 bg-background/95 backdrop-blur-md py-3 -mx-4 px-4 rounded-3xl mb-6">
+        <div className="sticky top-[72px] md:top-20 z-30 bg-background/95 backdrop-blur-md py-3 -mx-4 px-4 rounded-3xl mb-6">
           <div className="flex flex-row gap-2 md:gap-4 mb-3 items-center">
             <div className="relative flex-grow min-w-0">
               <Search className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 text-text-muted w-4 h-4 md:w-5 md:h-5" />

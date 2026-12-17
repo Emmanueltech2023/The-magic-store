@@ -212,7 +212,7 @@ export const ProductDetail = () => {
   );
 
   return (
-    <div className="pt-24 pb-20 bg-[#fdf8f7]/30 min-h-screen">
+    <div className="pt-6 md:pt-10 pb-20 bg-[#fdf8f7]/30 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 mb-6 lg:mb-10">
           <Link to="/shop" className="flex items-center gap-2 text-slate-500 hover:text-primary transition-colors text-sm font-medium">
@@ -228,7 +228,7 @@ export const ProductDetail = () => {
           {/* Left Column: Image Presenter */}
           <div className="lg:sticky lg:top-24 space-y-4 lg:space-y-6 w-full">
             <motion.div className={cn(
-              "relative aspect-square md:aspect-[4/5] rounded-[24px] sm:rounded-[40px] overflow-hidden bg-white border border-slate-100 shadow-xl lg:shadow-2xl shadow-black/5",
+              "relative aspect-square md:aspect-[4/5] max-w-[240px] sm:max-w-sm mx-auto md:max-w-none rounded-[24px] sm:rounded-[40px] overflow-hidden bg-white border border-slate-100 shadow-xl lg:shadow-2xl shadow-black/5",
               isSoldOut && "opacity-80"
             )}>
               {isSoldOut && (
@@ -473,7 +473,7 @@ export const ProductDetail = () => {
               )}
 
               {!isNegotiable && (
-                <div className="p-8 rounded-[40px] bg-white border border-slate-100 relative overflow-hidden shadow-sm">
+                <div className="hidden lg:block p-8 rounded-[40px] bg-white border border-slate-100 relative overflow-hidden shadow-sm">
                   <div className="relative z-10 flex items-center justify-between gap-6">
                     <div>
                       <p className="text-sm font-bold text-slate-900 mb-1">Buy via WhatsApp</p>
@@ -599,14 +599,40 @@ export const ProductDetail = () => {
       </AnimatePresence>
 
       {relatedProducts.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 pt-12 border-t border-slate-100">
-          <h2 className="text-2xl md:text-3xl font-display font-bold mb-8">You May Also Like</h2>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-10 border-t border-slate-100 pb-24 lg:pb-0">
+          <h2 className="text-2xl md:text-3xl font-display font-bold mb-6">You May Also Like</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
             {relatedProducts.map((item) => (
               <ProductCard key={item.id} product={item} flashSale={flashSale} />
             ))}
           </div>
         </section>
+      )}
+
+      {/* Jumia / Temu Style Sticky Mobile Action Bar */}
+      {!isSoldOut && (
+        <div className="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 flex items-center gap-3 shadow-[0_-10px_30px_rgba(0,0,0,0.08)]">
+          <button
+            type="button"
+            onClick={handleWhatsAppChat}
+            className="flex-1 h-12 rounded-full bg-[#25D366] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-transform"
+          >
+            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.422-.469.563-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z" />
+            </svg>
+            <span>{isNegotiable ? 'Inquire' : 'Order on WhatsApp'}</span>
+          </button>
+          {!isNegotiable && (
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className="flex-1 h-12 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-transform"
+            >
+              <ShoppingCart className="w-4 h-4" />
+              <span>Add to Cart</span>
+            </button>
+          )}
+        </div>
       )}
     </div>
   );
