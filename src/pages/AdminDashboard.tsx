@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { 
-  BarChart3, Package, Plus, LogOut, Edit2, Trash2, 
+  BarChart3, Package, Plus, LogOut, Edit2, Trash2, Link2, 
   ChevronRight, ChevronLeft, Image as ImageIcon, Loader2, Sparkles, Menu, 
   Eye, EyeOff, ShoppingBag, CheckCircle2, XCircle, Clock, TrendingUp,
   PieChart, Wallet, User, X, Radio, Hourglass, Calendar,Star, CheckCircle, ShieldAlert, Filter, ListOrdered, MessageSquare, MessageSquarePlus
@@ -787,6 +787,19 @@ export const ProductList = () => {
                   className="flex-grow py-2 bg-slate-50 text-slate-600 rounded-xl font-bold text-[10px] md:text-xs flex items-center justify-center gap-1 hover:bg-primary hover:text-white transition-all"
                 >
                   <Edit2 className="w-3 h-3" /> Edit
+                </button>
+                <button 
+                  type="button"
+                  onClick={async (e) => {
+                    e.stopPropagation();
+                    const url = `${window.location.origin}/product/${p.id}`;
+                    await navigator.clipboard.writeText(url);
+                    alert('Product link copied! Paste it on WhatsApp Status.');
+                  }}
+                  title="Copy Product Link"
+                  className="p-2 bg-purple-50 text-primary rounded-xl hover:bg-primary hover:text-white transition-all"
+                >
+                  <Link2 className="w-3 h-3" />
                 </button>
                 <button 
                   type="button"
