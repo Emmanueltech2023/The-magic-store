@@ -114,18 +114,18 @@ export const Cart = () => {
     setIsProcessing(true);
 
     try {
-      const { data, error: orderError } = await supabase
+      const newOrderId = crypto.randomUUID();
+      const { error: orderError } = await supabase
         .from('orders')
         .insert([{
+          id: newOrderId,
           customer_name: customerName,
           amount: total,
           status: 'pending',
           is_archived: false,
           items: items,
           product_name: items.map(i => i.name).join(', ')
-        }])
-        .select()
-        .single();
+        }]);
 
       if (orderError) throw orderError;
 
@@ -136,7 +136,7 @@ export const Cart = () => {
         console.error("Stock reduction failed, but order was logged:", stockError);
       }
 
-      const realOrderId = data.id.toUpperCase();
+      const realOrderId = newOrderId.toUpperCase();
       const itemSummaries = items.map(item => 
         `- ${item.quantity}x ${item.name} (${formatPrice(item.price * item.quantity)})`
       ).join('\n');
